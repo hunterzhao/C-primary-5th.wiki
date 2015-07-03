@@ -1,0 +1,89 @@
+### Primitive Built-in Types
+编译器决定char 是 unsign char 还是 sign char 
+
+如何选择类型？
+* 如果确定是非负，选择unsign
+* 使用int类型 short一般太短 long通常与int一样长，确是需要特别大的数，选择long long
+* 因为char类型在不同的机器上可能是sign 也可能是unsign 所以不要用char bool 进行数学运算
+* 浮点数运算使用double 比float精度高，速度快，long double 通常不需要
+
+类型转换(convert)
+* When we assign one of the nonbool arithmetic types to a bool object, the result is false if the value is 0 and true otherwise.
+* When we assign a bool to one of the other arithmetic types, the resulting value is 1 if the bool is true and 0 if the bool is false.
+* When we assign a floating-point value to an object of integral type, the value is truncated. The value that is stored is the part before the decimal point.
+* When we assign an integral value to an object of floating-point type, the fractional part is zero. Precision may be lost if the integer has more bits than the floating-point object can accommodate.
+* If we assign an out-of-range value to an object of unsigned type, the result is the remainder of the value modulo the number of values the target type can hold. For example, an 8-bit unsigned char can hold values from 0 through 255, inclusive. If we assign a value outside this range, the compiler assigns the remainder of that value modulo 256. Therefore, assigning –1 to an 8-bit unsigned char gives that object the value 255.
+* If we assign an out-of-range value to an object of signed type, the result is undefined. The program might appear to work, it might crash, or it might produce garbage values.
+signed int 怎么存？
+0为非负数,1为负数
+0000001 表示的是1
+1000001 表示的是-1
+
+### Variables
+初始化与赋值的重要概念的区别
+> Initialization is not assignment. Initialization happens when a variable is given
+> a value when it is created. Assignment obliterates an object’s current value
+> and replaces that value with a new one.
+
+初始化的方法
+
+1. int units_sold = 0;
+1. int units_sold = {0};
+1. int units_sold{0};
+1. int units_sold(0);
+
+1. long double ld = 3.1415926536;
+1. int a{ld}, b = {ld}; // error: narrowing conversion required
+1. int c(ld), d = ld; // ok: but value will be truncated
+
+默认初始化
+默认初始化的变量的值由变量定义的位置决定他的值
+如果定义在所有函数体外，则默认初始化为0 定义在函数体中的为未初始化 容易出现错误
+类的初始化要看是否需要明确初始化，还是会提供一个默认初始化值
+declaration and definition
+> A declaration makes a name known to the program. A file that wants to use a name defined elsewhere includes a declaration for that name. A definition creates the associated entity.
+
+两者的关系？
+变量的定义的同时会声明，定义除了确定名字和类型，还指定了地址和初始值
+有时候为了只声明不定义，需要添加extern 关键字，并不初始化
+不允许对外部变量进行初始化
+
+`extern double pi = 3.1416; // definition`
+
+Variables must be defined exactly once but can be declared many times.
+
+(a) int double = 3.14;   error
+(b) int _;               ok
+(c) int catch-22;        error
+(d) int 1_or_2 = 1;      error
+(e) double Double = 3.14; ok
+
+作用域 （scope）
+外作用域中定义声明的变量，内作用域中也可使用，也可以重新定义
+在内作用域可以使用作用域操作符：：来调取被隐藏的外作用域变量，左操作数为空，默认为global scope
+
+复合类型（compound types）
+references and pointers
+**引用不是对象**，而是已经存在的对象的别名
+references 必须并只能被对象初始化，并且初始化后就不能再指向其他的对象，但可以初始化别的引用或对象
+初始化的对象类型必须与引用类型相同。
+
+指针可以被赋值和拷贝，可以在生命期内指向不同对象，与引用不同，指针不需要定义时必须初始化。
+指针存有另一个对象的地址，可以通过地址操作符访问对象。
+引用不是对象，也不没有地址，所以指针不能指向引用。
+指针在初始化与赋值中，两边的类型必须保持一致
+指针中可以存储以下四种类型：
+* 1. It can point to an object.
+* 2. It can point to the location just immediately past the end of an object.
+* 3. It can be a null pointer, indicating that it is not bound to any object.
+* 4. It can be invalid; values other than the preceding three are invalid.
+
+三种获得空指针的方法
+* int *p1 = nullptr; // equivalent to int *p1 = 0;
+* int *p2 = 0; // directly initializes p2 from the literal constant 0
+* int *p3 = NULL; // equivalent to int *p3 = 0; must #include cstdlib
+注意：int zero=0; int * p=zero; 是错误的
+空指针是valid的，invalid的指针不能用来当条件判断
+两个指针都为空；都指向同一个对象；都指向同一个对象尾
+
+void * pointers 没有指定类型的指针，通常用于处理内存
