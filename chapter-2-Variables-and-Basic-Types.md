@@ -139,7 +139,7 @@ They must either be enclosed inside curly braces {} or follow an = sign. We may 
 in-class initializer inside parentheses().
 
 头文件内容避免重复定义的方法
-> #ifdef is true if the variable
+>  #ifdef is true if the variable
 > has been defined, and #ifndef is true if the variable has not been defined. If the test is
 > true, then everything following the #ifdef or #ifndef is processed up to the
 > matching #endif.
