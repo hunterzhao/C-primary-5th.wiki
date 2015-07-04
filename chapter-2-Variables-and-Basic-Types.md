@@ -1,4 +1,4 @@
-### Primitive Built-in Types
+### 2.1 Primitive Built-in Types
 编译器决定char 是 unsign char 还是 sign char 
 
 如何选择类型？
@@ -19,7 +19,7 @@ signed int 怎么存？
 0000001 表示的是1
 1000001 表示的是-1
 
-### Variables
+### 2.2 Variables
 初始化与赋值的重要概念的区别
 > Initialization is not assignment. Initialization happens when a variable is given
 > a value when it is created. Assignment obliterates an object’s current value
@@ -62,7 +62,7 @@ Variables must be defined exactly once but can be declared many times.
 外作用域中定义声明的变量，内作用域中也可使用，也可以重新定义
 在内作用域可以使用作用域操作符：：来调取被隐藏的外作用域变量，左操作数为空，默认为global scope
 
-复合类型（compound types）
+### 2.3 复合类型（compound types）
 references and pointers
 **引用不是对象**，而是已经存在的对象的别名
 references 必须并只能被对象初始化，并且初始化后就不能再指向其他的对象，但可以初始化别的引用或对象
