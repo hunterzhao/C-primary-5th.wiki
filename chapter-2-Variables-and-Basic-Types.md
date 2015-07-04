@@ -132,7 +132,7 @@ decltype(f()) sum = x; // sum has whatever type f returns
 
 ### 2.6 定义我们自己的数据结构
 我们通过定义class 来定义自己的 数据结构
-类中的名字必须独一无二，但是类外可以被重写，###类结束需要一个分号###
+类中的名字必须独一无二，但是类外可以被重写，**类结束需要一个分号**
 
 In-class initializers（类内部 初始化）
 They must either be enclosed inside curly braces {} or follow an = sign. We may not specify an
@@ -144,12 +144,12 @@ in-class initializer inside parentheses().
 > true, then everything following the #ifdef or #ifndef is processed up to the
 > matching #endif.
 
-`#ifndef SALES_DATA_H`
-`#define SALES_DATA_H`
-`#include <string>`
-`struct Sales_data {`
-`std::string bookNo;`
-`unsigned units_sold = 0;`
-`double revenue = 0.0;`
-`};`
-`#endif`
+`#ifndef SALES_DATA_H
+#define SALES_DATA_H
+#include <string>
+struct Sales_data {
+std::string bookNo;
+unsigned units_sold = 0;
+double revenue = 0.0;
+};
+#endif`
