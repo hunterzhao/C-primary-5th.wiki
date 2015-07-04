@@ -48,7 +48,7 @@ declaration and definition
 有时候为了只声明不定义，需要添加extern 关键字，并不初始化
 不允许对外部变量进行初始化
 
-`extern double pi = 3.1416; // definition`
+`extern double pi = 3.1416; // definition error`
 
 Variables must be defined exactly once but can be declared many times.
 
@@ -89,8 +89,67 @@ references 必须并只能被对象初始化，并且初始化后就不能再指
 void * pointers 没有指定类型的指针，通常用于处理内存
 
 不能判断指针是否指向了有效的对象
+
 `int* p1, p2; // p1 is a pointer to int; p2 is an int`
 
 识别复合变量类型的方法是从右向左读，第一个类型就是变量类型，剩下的是变量指向的对象类型
 
 the key difference between pointer and reference is that pointer is object and own address.reference is not object.
+
+### 2.4 const Qualifier(限定词)
+define a variable as a constant. any attempt to assign to var is an error and the variable must be initialized.
+
+多重文件共享const变量，需要将变量定义为extern 类型
+
+定义指向const对象的引用，
+
+`const int &r1 = ci; // ok: both reference and underlying object are const`
+
+引用可以被定义为const类型，可以绑定到非const类型，但是通过该const引用修改绑定的变量。
+const 引用可以指向 对象，常量，或表达式
+非常量的 引用的对象必须为左值。
+
+指针与const
+const 变量 只能由 const指针绑定
+指向const 指针可以指向非const对象，但是不能通过指针修改对象
+
+const指针（注意与指向const 的指针的区别）
+int errNumb = 0;
+int *const curErr = &errNumb; // curErr will always point to errNumb，we can use curErr to change the value of errNumb
+const double pi = 3.14159;
+const double *const pip = &pi; // pip is a const pointer to a const object
+
+top-level const 表示 对象本身是const 不能修改指针本身的值
+low-level const 表示 指针指向的对象是const 引用都是low-level
+low-level const的指针只能被low-level const指针初始化 赋值，也只能给low-level const 赋值
+top-level赋值中 const可以忽略
+low-level const is never ignored. When we copy an object,both objects must have the same low-level const qualification
+
+### 2.5 类型操作
+typedef 或者 using using SI=Sales_item;//SI is a synonym for Sales_item
+auto 从表达式结果解析类型。避免定义时判断变量类型
+decltype(f()) sum = x; // sum has whatever type f returns
+
+### 2.6 定义我们自己的数据结构
+我们通过定义class 来定义自己的 数据结构
+类中的名字必须独一无二，但是类外可以被重写，###类结束需要一个分号###
+
+In-class initializers（类内部 初始化）
+They must either be enclosed inside curly braces {} or follow an = sign. We may not specify an
+in-class initializer inside parentheses().
+
+头文件内容避免重复定义的方法
+> #ifdef is true if the variable
+> has been defined, and #ifndef is true if the variable has not been defined. If the test is
+> true, then everything following the #ifdef or #ifndef is processed up to the
+> matching #endif.
+
+`#ifndef SALES_DATA_H`
+`#define SALES_DATA_H`
+`#include <string>`
+`struct Sales_data {`
+`std::string bookNo;`
+`unsigned units_sold = 0;`
+`double revenue = 0.0;`
+`};`
+`#endif`
