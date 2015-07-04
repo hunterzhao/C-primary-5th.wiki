@@ -87,3 +87,10 @@ references 必须并只能被对象初始化，并且初始化后就不能再指
 两个指针都为空；都指向同一个对象；都指向同一个对象尾
 
 void * pointers 没有指定类型的指针，通常用于处理内存
+
+不能判断指针是否指向了有效的对象
+`int* p1, p2; // p1 is a pointer to int; p2 is an int`
+
+识别复合变量类型的方法是从右向左读，第一个类型就是变量类型，剩下的是变量指向的对象类型
+
+the key difference between pointer and reference is that pointer is object and own address.reference is not object.
