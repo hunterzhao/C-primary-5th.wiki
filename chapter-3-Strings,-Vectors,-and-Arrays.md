@@ -90,3 +90,55 @@ vector<string> articles = {"a", "an", "the"};
 列初始化中如果花括号中的元素不能初始化，则将被用以构造对象
 vector<string> v8{10, "hi"};// v8 has ten elements with value "hi"
 vector<string> v7{10}; // v7 has ten default-initialized elements
+vector 操作
+adding elements to a vector
+push_back()
+vector 循环添加元素 不要使用for
+empty() size() v[n] v1=v2 v1={a,b,c} == !=
+下标操作subscript 只能操作已经存在的元素
+###3.4 Introducing Iterators
+like pointers,iterators give us indirect access to an object
+as with 正如
+我们并不是很清楚iterator的类型，故使用auto
+
+`auto b = v.begin(), e = v.end();`
+
+如果容器为空，则begin 与end 返回值 相同
+iterator支持的操作
+*iter 返回对应元素的引用
+iter->mem 返回元素中定义的方法或名字
+++ -- 移动
+== ！= 判断是否位置相同
+end()并不指向具体的元素，不能被解析
+
+只有少数的类型支持 下标操作，< >操作
+但大多数都支持游标iterator == ！=
+我们也可定义iterator
+
+> vector<int>::iterator it; // it can read and write vector<int> elements
+> string::iterator it2; // it2 can read and write characters in a string
+> vector<int>::const_iterator it3; // it3 can read but not write elements
+> string::const_iterator it4; // it4 can read but not write
+> characters
+
+如果vector是const 则 begin end 返回const iterator
+cbegin cend 指定返回const iterator
+
+(*it).empty() yes *it.empty() no 单目运算符从右向左
+-> 包含了deference 与 member access 两个操作 it->empty()
+改变容器大小的操作可能会使iterator失效，所以循环中使用iterator 就不要添加元素到容器中
+两个iterator 可以做-运算，返回值为sign 
+why did we write mid = beg + (end - beg) / 2; instead of mid = (beg + end)/2;?
+因为iterator 相加可能会出现溢出问题
+### 3.5. Arrays 
+array 与 vector 不同，它的大小是固定的 运行效率更高但是lose flexibility
+定义大小可以使用表达式
+int ia[4 * 7 - 14]; yes
+array是built-in type 函数内定义则 未定义内容
+**不能使用复制copy初始化 也不能互相赋值**
+
+int *ptrs[10]; // ptrs is an array of ten pointers to int
+int &refs[10] = /* ? */; // error: no arrays of references
+int (*Parray)[10] = &arr; // Parray points to an array of ten ints
+int (&arrRef)[10] = arr; // arrRef refers to an array of ten ints
+
