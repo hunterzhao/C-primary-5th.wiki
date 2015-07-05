@@ -135,6 +135,7 @@ array 与 vector 不同，它的大小是固定的 运行效率更高但是lose 
 定义大小可以使用表达式
 int ia[4 * 7 - 14]; yes
 array是built-in type 函数内定义则 未定义内容
+
 **不能使用复制copy初始化 也不能互相赋值**
 
 int *ptrs[10]; // ptrs is an array of ten pointers to int
