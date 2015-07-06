@@ -143,3 +143,53 @@ int &refs[10] = /* ? */; // error: no arrays of references
 int (*Parray)[10] = &arr; // Parray points to an array of ten ints
 int (&arrRef)[10] = arr; // arrRef refers to an array of ten ints
 
+在绝大多数的表达式中，我们使用数组对象，实际是在使用指向数组第一个元素的指针
+除了decltype（） 表达式，返回的依然是array类型
+arry 还可以使用 begin end 返回位置指针
+int ia[]={0,1,2,3,4,5,6};
+int* beg=begin(ia); pointer to the first element in ia
+int* last=end(ia); pointer one past the last element in ia
+
+我们可以使用subscript操作 到任何指针上，只要这个指针指向数组中的元素
+与库类型的vector string的重要不同在于 array的subscript可以是负值
+
+C-style string null结束的字符数组，字符串常量是C-style strings 尽量避免使用C-style strings
+C-style string 不能使用< > == 来进行字符串比较，必须使用函数 strcmp
+其他的诸如+ 操作类似 library string要比C-style string 方便安全
+
+C-style string 与 string的融合规则
+> we can use a null-terminated character array anywhere that we can
+> use a string literal:
+> • We can use a null-terminated character array to initialize or assign a string.
+> • We can use a null-terminated character array as one operand (but not both
+> operands) to the string addition operator or as the right-hand operand in the
+> string compound assignment (+=) operator.
+
+例子：
+char *str = s; // error: can't initialize a char* from a string
+const char *str = s.c_str(); // ok 可以使用c_str 转化
+
+我们可以使用array 去初始化一个vector 反之不可
+int int_arr[] = {0, 1, 2, 3, 4, 5};
+// ivec has six elements; each is a copy of the corresponding element in int_arr
+vector<int> ivec(begin(int_arr), end(int_arr));
+
+### 3.6 multidimensional Arrays
+遍历多维数组
+int ia[][];
+for (auto &row : ia) // for every element in the outer array
+   for (auto &col : row) { // for every element in the inner array
+        col = cnt; // give this element the next value
+        ++cnt; // increment cnt
+}
+为了避免数组 与指针的转化，我们使用引用，内层循环必须使用引用
+可以使用 using 给类型起别名
+using int_array = int[4]; // new style type alias declaration;
+68)
+typedef int int_array[4]; // equivalent typedef declaration; 
+// print the value of each element in ia, with each inner array on its own line
+for (int_array *p = ia; p != ia + 3; ++p) {
+     for (int *q = *p; q != *p + 4; ++q)
+              cout << *q << ' ';
+      cout << endl;
+}
