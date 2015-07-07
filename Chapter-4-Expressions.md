@@ -12,7 +12,7 @@ ternary 三元
 1.困惑时，请加括号
 2.在操作数改变时，不要再在同一个表达式中再次使用它
 
-4.2 Arithmetic Operators
+### 4.2 Arithmetic Operators
 bool b = true;
 bool b2 = -b; // b2 is true!
 remainder 余数
@@ -23,7 +23,7 @@ m%(-n) is equal to m%n, and (-m)%n is equal to -(m%n)
 逻辑关系运算符都是从左到右
 bool 值只用于判断不要用于算数运算
 
-4.4 Assignment operators
+### 4.4 Assignment operators
 =的左边必须是可以修改的左值
 赋值操作是在两个已经存在的对象间进行的，而初始化是要创建一个新的对象，并且其初值来源于另一个已存在的对象
 编译器会区别这两种情况，赋值的时候调用重载的赋值运算符，初始化的时候调用拷贝构造函数。如果类中没有拷贝构造函数，则编译器会提供一个默认的。这个默认的拷贝构造函数只是简单地复制类中的每个成员
