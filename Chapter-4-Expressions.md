@@ -16,10 +16,10 @@ ternary 三元
 bool b = true;
 bool b2 = -b; // b2 is true!
 remainder 余数
-(-m)/n and m/(-n) are always equal to -(m/n), 
-m%(-n) is equal to m%n, and (-m)%n is equal to -(m%n)
+(-m)/n and m/(-n) are always equal to -(m/n)
+m%(-n) is equal to m%n, and (-m)%n is equal to -(m%n) 取余的符号只与分子符号有关
 
-4.3 逻辑 关系运算符
+### 4.3 逻辑 关系运算符
 逻辑关系运算符都是从左到右
 bool 值只用于判断不要用于算数运算
 
