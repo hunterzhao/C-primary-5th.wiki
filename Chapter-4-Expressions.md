@@ -37,4 +37,66 @@ while ((i = get_value()) != 42) {
 // do something ...
 }
 ### 4.5 Increment and Decrement Operators
+前缀++ 的优先级precendence高于 取地址符* *p++ 与*(p++)相同
+大部分的运算符不保证哪个操作数先被计算。当一个表达式同时使用两次一个变量时这个问题就关键了。
+所以建议分开写
+
+### 4.6 the Member Access Operators
+. 与 ->
+. 从对象的类获取成员
+-> 与 (*ptr).mem 一致
+string 不支持++  单目运算符从右到左
+### 4.7 the conditional Operator
+### 4.8 the Bitwise Operators
+强烈建议左移位操作只用于 无符号数
+
+& | ^
+
+### 4.9 the sizeof operator
+两种形式
+1.sizeof (type)
+2.sizeof expr
+The sizeof operator is unusual in that it does not evaluate its operand
+sizeof *p =sizeof(*p) 不会判断p是否有效，直接返回类型大小
+sizeof f()
+ 1）不可以对返回值类型为空的函数求值。 
+ 2）不可以对函数名求值。
+ 3）对有参数的函数，在用sizeof时，须写上实参表。
+
+## 4.11 Type Conversions
+隐式转换 implicit conversions 规则
+1.types smaller than int first promoted to larger integral type
+2.in conditional nonbool convert to bool
+3.in initialization,initializer convert to the type of variable
+4.arithmetic and relational expressions with operand of mix types,the types are converted to a common type
+
+算数转换 arithmentic conversions
+bool, char, signed char, unsigned char, short ,unsigned short ,int, unsigned int, long, unsigned long, long long, or unsigned long long
+
+unsigned int 与 long unsigned short 与 int如何转换 要看两者的大小了
+其他隐式转换
+array to pointer
+pointer conversion
+0 nullpter can be converted to any pointer type
+a pointer to any nonconst type can be converted to void* 
+bool conversion
+conversion to const 
+We can convert a pointer to a nonconst type to a pointer to the corresponding const type, and similarly for references
+Conversions Defined by Class Types
+string s, t = "a value"; // character string literal converted to type string
+显示转化 explicit conversions
+static_cast
+double slope = static_cast<double>(j) / i;
+useful when a larger arithmetic type is assigned to a smaller type
+void * 指针不能隐式转化为其他类型指针，可以通过static_cast 显示转化
+
+`double *dp = static_cast<double*>(p);`
+
+如果转化回来的指针类型不匹配，则结果是未定义的
+const_cast（有点用处）
+A const_cast changes only a low-level const in its operand
+只有 const_cast 可以用来也只能用来修改 const对象的const性质
+### 4.12 运算符优先度
+
+**Most operators do not specify the order in which operands are evaluated**
 
