@@ -27,6 +27,8 @@ A break affects only the nearest enclosing loop or switch
 A continue can appear only inside a for, while, or do while loop
 
 ### 5.6 try Blocks and Exception Handling
+variables declared inside a try block are inaccessible outside the block in particular, they are not accessible to the catch clauses.
+
 
 
 
