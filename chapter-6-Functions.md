@@ -90,3 +90,9 @@ else
 
 main 默认返回0 表示成功
 
+返回 指向数组的指针
+typedef int arrT[10]; // arrT is a synonym for the type array of ten ints
+
+using arrtT = int[10]; // equivalent declaration of arrT; see § 2.5.1 (p. 68)
+
+arrT* func(int i); // func returns a pointer to an array of five ints
