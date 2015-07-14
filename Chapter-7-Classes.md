@@ -71,4 +71,19 @@ Friends
 
 ### 7.3 Additional class Features
 
- 
+返回*this
+成员函数修改对象记得返回对象的引用
+针对const对象，成员函数可以重载出一个const 函数
+
+Class Types
+
+a class can have data members that are pointers or references to its own type
+因为指针 引用可以指向仅仅声明还未定义的class
+
+朋友的朋友不是朋友
+声明类 或者方程为朋友
+`friend class Window_mgr;`
+`friend void Window_mgr::clear(ScreenIndex);`
+
+### 7.4 Class Scope
+
