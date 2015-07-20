@@ -45,3 +45,30 @@ unitbuf 操作符 放在中间的cout不同
 cout << unitbuf; // all writes will be flushed immediately
 // any output is flushed immediately, no buffering
 cout << nounitbuf; // returns to normal buffering
+
+### 8.2. File Input and Output
+ifstream read from a given file
+ofstream write to a given file
+fstream reads and writes a given file
+
+* ifstream in(ifile); // construct an ifstreamand open the given file
+* ofstream out; // output file stream that is not associated with any file
+* out.open(ifile + ".copy"); // open the specified file
+
+**When an fstream object is destroyed, close is called automatically.**
+
+文件模式
+
+* in open for input （may be set only for an ifstream or fstream object.）
+* out open for output （may be set only for an ofstream or fstream object.）
+* app seek to the end before every write 
+* ate seek to the end immediately after the open
+* trunc truncate the file （may be set only when out is also specified.）
+* binary Do IO operations in binary mode
+
+默认下 打开ofstream 文件的内容会被清空，唯一的防治ostream清空文件的方法是使用app
+
+Any time open is called, the file mode is set, either explicitly or implicitly. Whenever a mode is not specified, the default value is used.
+
+An **istringstream** is often used when we have some work to do on an entire line, and other work to do with individual words within a line.
+
