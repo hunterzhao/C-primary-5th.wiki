@@ -3,13 +3,15 @@
 * C c 
 * C c1(c2) C c1=c2 对于array必须是相同的大小
 * C c(b,e)   not valid for array
+* C c={a}    valid for array
 * C c{a,b,c....}
 
 赋值与交换
 * c1=c2
 * c1={a,b,c...} not valid for array
 * a.swap(b)
-* swap(a,b)
+* swap(a,b) 比copy要快
+* assign seq.assign(n,t) not valid for array and associative containers
 
 等于与关系符号
 * == ！= 所有的容器都适用
@@ -35,3 +37,34 @@ array 不可以这样初始化
 **It is worth noting that although we cannot copy or assign objects of built-in array**
 **types , there is no such restriction on array**
 
+containers:size() empty() max_size()
+
+容器的判断 必须是相同的类型，不能是无序的关系容器
+
+### 9.3. Sequential Container Operations
+**When we use an object to initialize a container, or insert an object into a container, a copy of that object’s value is placed in the container, not the object itself.**
+
+list, forward_list, and deque 支持push_front vector不支持
+
+insert 可以在任意位置插入 slist.insert(iter, "Hello!");
+
+**Each sequential container, including array, has a front member, and all except forward_list also have a back member. These operations return a reference to the first and last element**
+
+string, vector, deque, and array also provide the subscript operator
+
+使用at 更安全 会抛出一个out_of_range exception
+
+erase 可以删除iterator指向的元素
+
+forward_list 的方法 insert_after emplace_after erase_after
+
+resize 改变容器大小
+
+容器添加删除操作可能会使iterator失效 失效的意思是不指向任何一个元素
+
+1. iter = vi.insert(iter, *iter); // duplicate the current element 
+iter += 2; // advance past this element and the one inserted before it
+
+1. iter = vi.erase(iter); // remove even elements // don't advance the iterator; iter denotes the element after the one we erased
+
+在循环访问并改变容器中，一定要记得修改iterator
