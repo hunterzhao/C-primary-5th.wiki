@@ -68,3 +68,37 @@ iter += 2; // advance past this element and the one inserted before it
 1. iter = vi.erase(iter); // remove even elements // don't advance the iterator; iter denotes the element after the one we erased
 
 在循环访问并改变容器中，一定要记得修改iterator
+
+
+Ordinarily when we create a string from a const char*, the array to which the  pointer points must be null terminated;
+
+characters are copied up to the null. If we also  pass a count, the array does not have to be null terminated. If we do not pass a count and there is no null, or if the given count is greater than the size of the array, the operation is undefined.
+
+* const char *cp = "Hello World!!!"; // null-terminated array
+* char noNull[] = {'H', 'i'}; // not null terminated
+* string s1(cp); // copy up to the null in cp; s1 == "Hello World!!!"
+* string s2(noNull,2); // copy two characters from no_null; s2 == "Hi"
+* string s3(noNull); // undefined: noNull not null terminated
+* string s4(cp + 6, 5);// copy 5 characters starting at cp[6]; s4 == "World"
+* string s5(s1, 6, 5); // copy 5 characters starting at s1[6]; s5 == "World"
+* string s6(s1, 6); // copy from s1 [6] to end of s1; s6 == "World!!!"
+* string s7(s1,6,20); // ok, copies only to end of s1; s7 == "World!!!"
+* string s8(s1, 16); // throws an out_of_range exception
+
+substr
+* string s("hello world");
+* string s2 = s.substr(0, 5); // s2 = hello
+* string s3 = s.substr(6); // s3 = world
+* string s4 = s.substr(6, 11); // s3 = world
+* string s5 = s.substr(12); // throws an out_of_range exception
+
+find
+
+**The string search functions return string::size_type, which is an unsigned type. As a result, it is a bad idea to use an int, or other signed type, to hold the return from these functions**
+
+The find function does the simplest search. It looks for its argument and returns the index of the first match that is found, or npos if there is no match
+
+### 9.6. Container Adaptors
+stack queue  deque
+priority_queue vector
+
