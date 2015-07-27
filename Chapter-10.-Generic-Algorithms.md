@@ -55,3 +55,20 @@ Predicates
 // resort by length, maintaining alphabetical order among words of the same length
 stable_sort(words.begin(), words.end(), isShorter);
 
+**Lambda expressions**
+Unlike a function, lambdas may be defined inside a function. A lamba expression has the form
+
+[capture list] (parameter list) -> return type { function body }
+
+capture list is an (often empty) list of local variables defined in the enclosing function
+
+unlike ordinary functions, a lambda must use a trailing return to specify its return type.
+
+// print words of the given size or longer, each one followed by a space
+`for_each(wc, words.end(), [](const string &s){cout << s << " ";});`
+
+如果lamdba 不是单return 则默认返回void，如果只有一个return则可以自动识别返回类型
+
+
+
+
