@@ -69,6 +69,70 @@ unlike ordinary functions, a lambda must use a trailing return to specify its re
 
 如果lamdba 不是单return 则默认返回void，如果只有一个return则可以自动识别返回类型
 
+###10.4. Revisiting Iterators
+insert iterator
+* back_inserter (§ 10.2.2, p. 382) creates an iterator that uses push_back.
+* front_inserter creates an iterator that uses push_front.
+* inserter creates an iterator that uses insert.
+直接将要插入的值付给iterator即可
 
+stream iterator
+istream_iterator  
+
+`istream_iterator<int> in_iter(cin), eof; // read ints from cin
+vector<int> vec(in_iter, eof); // construct vec from an iterator range`
+
+ostream_iterator
+
+`ostream_iterator<int> p(cout);
+copy(vec.begin(), vec.end(), out_iter); 
+cout << endl;`
+
+reverse iterator
+stream iterator，forward_list没有，只有支持++ --的容器才能有reverse iterator
+vec.rbegin(); vec.rend() 返回reverse iterator
+**That iterator is a reverse iterator, which means that it goes backward toward the beginning of the string**
+ base() 将reverse_itor 转化为普通iterator 并且位置+1
+move iterator
+
+### 10.5. Structure of Generic Algorithms （结构通用算法）
+Input iterators：
+* Equality and inequality operators (==, !=) to compare two iterators
+* Prefix and postfix increment (++) to advance the iterator
+* Dereference operator (*) to read an element; dereference may appear only on the right-hand side of an assignment
+* The arrow operator (->) as a synonym for (* it).member—that is, dereference the iterator and fetch a member from the underlying object
+
+The find and accumulate algorithms require input iterators; istream_iterators are input iterators.
+
+Output iterators:
+* Prefix and postfix increment (++) to advance the iterator
+* Dereference (*), which may appear only as the left-hand side of an assignment
+* (Assigning to a dereferenced output iterator writes to the underlying element.)
+
+copy is an output iterator. The ostream_iterator type is an output iterator.
+
+Forward iterators:
+* can read and write a given sequence. 
+* They move in only one direction through the sequence. 
+* Forward iterators support all the operations of both input iterators and output iterators
+
+The replace algorithm requires a forward iterator; iterators on forward_list are forward iterators.
+
+Bidirectional iterators:
+* can read and write a sequence forward or backward. 
+* In addition to supporting all the operations of a forward iterator.
+* a bidirectional iterator also supports the prefix and postfix decrement (--) operators.
+
+The reverse algorithm requires bidirectional iterators, and aside from forward_list, the library containers supply iterators that meet the requirements for a bidirectional iterator.
+
+Random-access iterators:
+*  The relational operators (<, <=, >, and >=) to compare the relative positions of two iterators.
+*  Addition and subtraction operators (+, +=, -, and -=) on an iterator and an integral value. The result is the iterator advanced (or retreated) the integral number of elements within the sequence.
+*  The subtraction operator (-) when applied to two iterators, which yields the distance between two iterators.
+*  The subscript operator (iter[n]) as a synonym for * (iter + n).
+
+The sort algorithms require random-access iterators. 
+Iterators for array, deque,string, and vector are random-access iterators, as are pointers when used to
+access elements of a built-in array
 
 
