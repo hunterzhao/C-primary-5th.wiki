@@ -135,4 +135,32 @@ The sort algorithms require random-access iterators.
 Iterators for array, deque,string, and vector are random-access iterators, as are pointers when used to
 access elements of a built-in array
 
+**Some Algorithms Use Overloading to Pass a Predicate（谓语）**
+
+**Algorithms with _if Versions**
+
+find(beg, end, val); // find the first instance of val in the input range
+
+find_if(beg, end, pred); // find the first instance for which pred is true
+
+**Distinguishing Versions That Copy from Those That Do Not**
+
+reverse(beg, end); // reverse the elements in the input range
+
+reverse_copy(beg, end, dest);// copy elements in reverse order into dest
+
+### 10.6. Container-Specific Algorithms
+Unlike the other containers, list and forward_list define several algorithms as members.
+
+In particular, the list types define their own versions of sort, merge,remove, reverse, and unique.
+
+a crucially important difference between the list-specific and the generic versions is that the list versions change the underlying container.
+
+
+### SUMMARY
+Algorithms never directly change the size of the sequences on which they operate.They may copy elements from one position to another but cannot directly add or remove elements.
+
+Although algorithms cannot add elements to a sequence, an insert iterator may doso. An insert iterator is bound to a container. When we assign a value of the container’s element type to an insert iterator, the iterator adds the given element to the container.
+
+
 
