@@ -21,3 +21,42 @@ set<string> exclude = {"the", "but", "and", "or", "an", "a", "The", "But", "And"
 
 map<string, string> authors = { {"Joyce", "James"},{"Austen", "Jane"},{"Dickens", "Charles"} };
 
+The keys in a map or a set must be unique; there can be only one element with a given key. The multimap and multiset containers have no such restriction;
+
+初始化
+`set<int> iset(ivec.cbegin(), ivec.cend());`
+`multiset<int> miset(ivec.cbegin(), ivec.cend());`
+
+ bool fncomp (int lhs, int rhs) {return lhs<rhs;} //定义一个函数,函数名是普通变量，不是指针
+ bool(*fn_pt)(int,int) = fncomp;   //定义一个函数指针，将fncomp赋给该指针
+
+ std::multiset<int,bool(*)(int,int)> sixth (fn_pt); // function pointer as Compare
+
+也可以使用decltype函数获取指针类型
+
+ std::multiset<int,decltype(fn_pt)*> sixth (fn_pt);
+
+定义一个容器multiset， 顺序是左边值小于右边值
+
+The pair Type
+
+left,right
+
+pair<T1,T2> p(v1,v2);
+pair<T1,T2> p={v1,v2};
+
+both the iterator and const_iterator types, both types of iterators give us read-only access to the elements in the set.
+
+we do not use the generic algorithms (Chapter 10) with the associative containers.
+
+map中的属性
+
+key_type	The first template parameter (Key)	
+mapped_type	The second template parameter (T)	
+value_type	pair<const key_type,mapped_type>
+
+map 的insert 返回pair 第一个为指针，第二个为bool，是否已经在map中，已经在返回false
+
+Subscripting a map
+
+Unlike vector or string, the type returned by the map subscript operator differs from the type obtained by dereferencing a map iterator.
