@@ -60,3 +60,14 @@ map 的insert 返回pair 第一个为指针，第二个为bool，是否已经在
 Subscripting a map
 
 Unlike vector or string, the type returned by the map subscript operator differs from the type obtained by dereferencing a map iterator.
+
+### 11.4. The Unordered Containers
+
+containers use a hash function and the key type’s == operator.
+
+An unordered container is most useful when we have a key type for which there is no obvious ordering relationship among the elements. These containers are also useful for applications in which the cost of
+maintaining the elements in order is prohibitive.
+
+They also use an object of type hash<key_type> to generate the hash code for each element
+
+the unordered containers use the == operator on the key type to compare elements.
