@@ -59,6 +59,34 @@ each vector “owns” its own elements. When we copy a vector, the elements in 
 
 **12.1.2. Managing Memory Directly**
 
+dangling pointer:When we delete a pointer, that pointer becomes invalid. Although the pointer is invalid, on many machines the pointer continues to hold the address of the (freed) dynamic memory.
 
+we cannot implicitly convert a built-in pointer to a smart pointer
 
+shared_ptr<int> p1 = new int(1024); // error: must use direct initialization
 
+shared_ptr<int> p2(new int(1024)); // ok: uses direct initialization
+
+never use get to initialize or assign to another smart pointer
+
+shared_ptr<connection> p(&c, end_connection);
+
+cautions:
+* Don’t use the same built-in pointer value to initialize (or reset) more than one smart pointer.
+* Don’t delete the pointer returned from get().
+* Don’t use get() to initialize or reset another smart pointer
+* If you use a pointer returned by get(), remember that the pointer will become invalid when the last corresponding smart pointer goes away.
+* If you use a smart pointer to manage a resource other than memory allocated by new, remember to pass a deleter
+
+**12.1.5. unique_ptr**
+Because a unique_ptr owns the object to which it points, unique_ptr does not support ordinary copy or assignment
+we can transfer ownership from one (nonconst) unique_ptr to another by calling release or reset
+
+`unique_ptr<string> p2(p1.release()); // release makes p1 null`
+`unique_ptr<string> p3(new string("Trex"));`
+`// transfers ownership from p3 to p2`
+`p2.reset(p3.release()); // reset deletes the memory to which p2 had pointed`
+
+We can copy or assign a unique_ptr that is about to be destroyed. The most common example is when we return a unique_ptr from a function
+
+A unique_ptr “owns” the object to which it points. Unlike shared_ptr, only one unique_ptr at a time can point to a given object.
