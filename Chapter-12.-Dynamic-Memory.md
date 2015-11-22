@@ -90,3 +90,46 @@ we can transfer ownership from one (nonconst) unique_ptr to another by calling r
 We can copy or assign a unique_ptr that is about to be destroyed. The most common example is when we return a unique_ptr from a function
 
 A unique_ptr “owns” the object to which it points. Unlike shared_ptr, only one unique_ptr at a time can point to a given object.
+
+**12.1.6. weak_ptr**
+
+A weak_ptr (Table 12.5) is a smart pointer that does not control the lifetime of the object to which it points. Instead, a weak_ptr points to an object that is managed by a shared_ptr. Binding a weak_ptr to a shared_ptr does not change the reference count of that shared_ptr.
+
+weak_ptr:we can prevent the user from attempting to access a vector that no longer exists
+
+### 12.2. Dynamic Arrays
+It is important to remember that what we call a dynamic array does not have an array type.
+
+objects allocated by new—whether allocated as a single object or in an array—are default initialized.
+
+* int *pia = new int[10]; // block of ten uninitialized ints
+* int *pia2 = new int[10](); // block of ten ints value initialized to 0
+* string *psa = new string[10]; // block of ten empty strings
+* string *psa2 = new string[10](); // block of ten empty strings
+
+char *cp = new char[0];
+
+This pointer acts as the off-the-end pointer
+
+**Freeing Dynamic Arrays**
+delete p; // p must point to a dynamically allocated object or be null
+
+delete [] pa; // pa must point to a dynamically allocated array or be null
+
+**Smart Pointers and Dynamic Arrays**
+
+unique_ptr<int[]> up(new int[10]);
+
+up.release(); // automatically uses delete[] to destroy its pointer
+
+Unlike unique_ptr, shared_ptrs provide no direct support for managing a dynamic array. If we want to use a shared_ptr to manage a dynamic array, we must provide our own deleter
+
+// to use a shared_ptr we must supply a deleter
+shared_ptr<int> sp(new int[10], [](int *p) { delete[] p; });
+sp.reset(); // uses the lambda we supplied that uses delete[] to free the array
+
+// shared_ptrs don't have subscript operator and don't support pointer arithmetic
+`for (size_t i = 0; i != 10; ++i)`
+`*(sp.get() + i) = i; // use get to get a built-in pointer`
+There is no subscript operator for shared_ptrs, and the smart pointer types do not support pointer arithmetic. As a result, to access the elements in the array, we must use get to obtain a built-in pointer, which we can then use in normal ways.
+
